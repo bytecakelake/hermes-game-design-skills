@@ -1,6 +1,6 @@
 # hermes-game-design-skills
 
-[Hermes Agent](https://github.com/NousResearch/hermes-agent)용 게임 기획 스킬입니다. 게임 아이디어를 콘텐츠나 사업 계획까지 넓히지 않고, 이론에 근거해 **핵심 경험과 재미만** 한 페이지 브리프로 정리합니다.
+[Hermes Agent](https://github.com/NousResearch/hermes-agent)용 게임 기획 스킬입니다. 게임 아이디어를 콘텐츠나 사업 계획까지 넓히지 않고, 이론에 근거해 **핵심 경험과 재미만** 간결한 브리프로 정리합니다.
 
 | 스킬 | 용도 |
 |---|---|

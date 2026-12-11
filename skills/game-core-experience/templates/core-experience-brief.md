@@ -76,3 +76,7 @@
 | Dynamics → Pillars | | |
 | Pillars → Loop | | |
 | Loop → Test | | |
+
+## 10. Feature Triage (only when a feature list was given)
+| Feature | Verdict (Keep / Rework / Cut / Pending) | One-line reason (pillar, dynamic) |
+|---|---|---|

@@ -1,7 +1,7 @@
 ---
 name: game-core-experience
 description: Pin a game concept's core experience and fun on paper.
-version: 0.3.0
+version: 0.3.1
 author: Lee Jonghyun (bytecakelake), Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos, windows]
@@ -13,7 +13,7 @@ metadata:
 
 # Game Core Experience Skill
 
-Turns a vague game idea into a one-page **Core Experience Brief** using a fixed chain of
+Turns a vague game idea into a compact **Core Experience Brief** using a fixed chain of
 established design theory: Experience Goal → fun focus → reverse MDA with a forward check →
 Design Pillars → core loop as skill atoms → Flow/SDT check → lens audit → falsification test.
 It deliberately stops at the theoretical core: no content lists, monetization, art direction,
@@ -36,7 +36,10 @@ Pure reasoning skill; no dependencies. Sources and links: `references/bibliograp
   Keep framework names (MDA, Flow, SDT, skill atom) in original form. If signals conflict,
   follow the language of the latest user message.
 - **Pacing.** Confirm only material decisions (Experience Goal, fun focus, pillar priority),
-  not every step. If the user wants speed, draft everything at once.
+  not every step. If the user wants speed or delegates decisions ("you decide"), stop
+  confirming: decide, mark the choice `provisional`, and keep going.
+- **Length.** Target about two pages. One line per table cell; put extended reasoning in
+  your chat replies, not the brief. Drop optional rows rather than padding them.
 - **Provenance labels.** Mark anything the user did not state as `provisional`. Keep the
   user's own words for the concept and every explicit must-keep; never silently drop one.
 - **Claim types.** Keep theory, empirical findings and design judgment distinguishable; MDA,
@@ -58,7 +61,7 @@ Pure reasoning skill; no dependencies. Sources and links: `references/bibliograp
    independently name the dominant Lazzaro key. These are two cross-checks, not a required
    mapping; if they disagree, explain why instead of forcing a fit. Name explicitly which
    aesthetics are **out of scope**.
-   *Done when:* primary/secondary chosen, ≥3 aesthetics excluded with reason.
+   *Done when:* a primary is chosen (secondary optional), ≥3 aesthetics excluded with reason.
 4. **Reverse MDA, then forward check.** Backward: Aesthetic → Dynamics (2-4 player behaviour
    patterns) → Mechanics (minimal rules), each mechanic citing the dynamic it serves.
    Then play one turn forward: rule → what a player would most likely actually do → what
@@ -85,7 +88,7 @@ Pure reasoning skill; no dependencies. Sources and links: `references/bibliograp
    gets missed. *Done when:* ≥1 risk named with a mitigation tied to an existing pillar or mechanic.
 8. **Lens audit (Schell).** Run the 6 lenses in `references/frameworks.md` §Lens audit.
    For each failure, name the conflicting rule or assumption and the smallest revision, then
-   recheck the affected MDA links, pillars, loop and test.
+   recheck the affected MDA links, pillars and loop; carry open risks into step 9.
    *Done when:* every lens has a verdict and every failure a revision or an accepted risk.
 9. **Falsification test.** Pick the riskiest mechanic → behaviour → feeling link and design
    the smallest paper or grey-box test of it with target players. Specify before play: who
@@ -102,11 +105,18 @@ Pure reasoning skill; no dependencies. Sources and links: `references/bibliograp
 
 ## Feature triage mode
 
-When the user brings a feature list instead of an idea: run steps 2-5 from the doc, then
-classify each feature Keep / Rework / Cut. Keep traces to a pillar and a dynamic. A feature
-that serves one pillar but violates another is resolved by pillar priority; Rework when the
-benefit can survive without the conflict. User-designated must-keeps are flagged, never cut
-silently; the user decides. Output a table with one-line reasons.
+Use it when the user brings a feature list. With only a list or design doc, derive steps 2-5
+from it first; with an idea plus a list, run the full procedure, then triage. Verdicts:
+
+- **Keep**: traces to a pillar and a dynamic without violating a higher-ranked pillar.
+- **Rework**: the benefit can survive if the conflicting part changes; say what changes.
+- **Cut**: no trace to any pillar and dynamic, or the benefit cannot survive the conflict.
+- **Pending**: a user must-keep that the analysis would Rework or Cut. Give the recommendation;
+  only the user can change a must-keep. Pillar priority decides recommendations, not permission.
+
+Judge business features (monetization, retention rewards, social add-ons) only by their effect
+on the core experience; do not design economies, prices or odds. Fill the triage section of
+the template with one-line reasons.
 
 ## Pitfalls
 
