@@ -1,7 +1,7 @@
 ---
 name: game-core-experience
 description: Pin a game concept's core experience and fun on paper.
-version: 0.3.2
+version: 0.3.3
 author: Lee Jonghyun (bytecakelake), Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos, windows]
@@ -33,17 +33,24 @@ Pure reasoning skill; no dependencies. Sources and links: `references/bibliograp
 - **Language.** Detect the user's preferred language actively: their current messages,
   stated preferences, user profile or memory. Conduct the session AND write the brief in that
   language, translating template headings (the template is English only as a neutral source).
-  Keep framework names (MDA, Flow, SDT, skill atom) in original form. If signals conflict,
+  Never translate these tokens, including inside headings: MDA, Flow, SDT, skill atom,
+  LeBlanc and Lazzaro category names, `provisional`, `not assessed`, Keep, Rework, Cut, Pending. If signals conflict,
   follow the language of the latest user message.
 - **Pacing.** Confirm only material decisions (Experience Goal, fun focus, pillar priority),
-  not every step. If the user wants speed or delegates decisions ("you decide"), stop
-  confirming: decide, mark the choice `provisional`, and keep going.
+  not every step. Delegation has a scope:
+  - **Full delegation** ("decide everything for me"): ask nothing further. Decide, mark the
+    choice `provisional`, and list unresolved must-keep conflicts and pillar ties under
+    "Open decisions" in the Summary. Operational choices (file name, save path) get a stated
+    default, never a question.
+  - **Partial delegation** ("your call" for some items): those items are decided as above, but
+    must-keep conflicts and pillar ties are not confirmations; ask them once, batched in
+    step 5.
 - **Length.** No length cap: focus comes from the structural constraints (one goal sentence,
   forced exclusions, ranked pillars, one falsification target), not from page count. Record
   the reasoning in the brief (forward-check findings, trade-offs, verdict rationales); chat
   is ephemeral, the brief persists. Cut padding instead: no restating other sections, no
-  advice that would fit any game, no rows filled just to fill them. Open the brief with the
-  Summary block so conclusions stay visible however long the analysis gets.
+  advice that would fit any game, no rows filled just to fill them. The Summary block sits
+  first in the file so conclusions stay visible; it is written last (step 10).
 - **Provenance labels.** Mark anything the user did not state as `provisional`. Keep the
   user's own words for the concept and every explicit must-keep; never silently drop one.
 - **Claim types.** Keep theory, empirical findings and design judgment distinguishable; MDA,
@@ -52,9 +59,10 @@ Pure reasoning skill; no dependencies. Sources and links: `references/bibliograp
 ## Procedure
 
 1. **Intake.** Ask only what could change the experience goal, loop or test: concept,
-   target player and play context, session length, must-keeps. Max 3 questions in one batch,
-   each with a suggested default answer; skipped answers become `provisional` defaults.
-   If the idea is too vague to answer, offer 2-3 one-line interpretations to pick from.
+   target player and play context, session length, must-keeps (inspirations only if offered).
+   Max 3 questions in one batch, each with a suggested default answer; skipped answers become
+   `provisional` defaults. If the idea is too vague, offer 2-3 one-line interpretations to pick
+   from; that offer counts as one of the 3 questions.
    *Done when:* concept, player, context and must-keeps are stated or marked provisional.
 2. **Experience Goal (Fullerton; Schell's Essential Experience).** ONE sentence:
    "The player feels [emotion] while [action] in [situation]." Emotion must be specific
@@ -64,7 +72,9 @@ Pure reasoning skill; no dependencies. Sources and links: `references/bibliograp
 3. **Fun focus.** Pick 1 primary + max 1 secondary from LeBlanc's 8 aesthetics, then
    independently name the dominant Lazzaro key. These are two cross-checks, not a required
    mapping; if they disagree, explain why instead of forcing a fit. Name explicitly which
-   aesthetics are **out of scope**.
+   aesthetics are **out of scope**. A must-keep that serves an excluded aesthetic stays: record
+   it as a constraint outside the fun focus (not an MDA orphan) and check in step 5 whether it
+   conflicts with a pillar.
    *Done when:* a primary is chosen (secondary optional), ≥3 aesthetics excluded with reason.
 4. **Reverse MDA, then forward check.** Backward: Aesthetic → Dynamics (2-4 player behaviour
    patterns) → Mechanics (minimal rules), each mechanic citing the dynamic it serves.
@@ -99,11 +109,14 @@ Pure reasoning skill; no dependencies. Sources and links: `references/bibliograp
    plays, the minimal task, one observable behaviour, one neutral debrief question, and
    pass / revise / inconclusive criteria with what each result changes. Replay or "it was fun"
    alone does not confirm the target emotion. If the medium cannot reproduce the key
-   interaction, mark the feeling `not assessed` instead of passed.
+   interaction, or the test never exercised the link, mark the feeling `not assessed`;
+   use inconclusive only when the link was exercised but the evidence is mixed.
    *Done when:* the test can fail, and a failed claim is distinguishable from a failed test.
-10. **Deliver.** Fill `templates/core-experience-brief.md` (read it with `read_file` from the
-    skill dir), write the Summary block last, translate into the session language, and save it to the user's chosen path
-    (ask if none is given). Before handing over, run the coherence check: user intent → goal →
+10. **Deliver.** If a feature list was given, run Feature triage first. Fill
+    `templates/core-experience-brief.md` (read it with `read_file` from the skill dir), write
+    the Summary block last, translate into the session language, and save it to the user's
+    chosen path (if none was given, ask once during intake; under full delegation use a
+    stated default). Before handing over, run the coherence check: user intent → goal →
     dynamics → pillars → loop → test. Quote each mismatch and mark it fixed or open.
     *Done when:* every section is filled or `N/A + reason` and the coherence check is recorded.
 
@@ -115,7 +128,8 @@ from it first; with an idea plus a list, run the full procedure, then triage. Ve
 - **Keep**: traces to a pillar and a dynamic without violating a higher-ranked pillar.
 - **Rework**: the benefit can survive if the conflicting part changes; say what changes.
 - **Cut**: no trace to any pillar and dynamic, or the benefit cannot survive the conflict.
-- **Pending**: a user must-keep that the analysis would Rework or Cut. Give the recommendation;
+- **Pending**: a user must-keep (or a listed feature that *is* that must-keep) that the analysis
+  would Rework or Cut. Features that merely touch a must-keep get a normal verdict plus a note. Give the recommendation;
   only the user can change a must-keep. Pillar priority decides recommendations, not permission.
 
 Judge business features (monetization, retention rewards, social add-ons) only by their effect
@@ -140,5 +154,5 @@ the template with one-line reasons.
 - The brief has: 1 Experience Goal sentence, fun focus with exclusions, an MDA trace with no
   orphans plus a forward check, 3-5 ranked pillars with NOT lines, a closed loop, Flow/SDT
   risks, lens verdicts, one falsifiable test, and a coherence check with no unmarked mismatch.
-- Take one borderline feature: pillar ranking plus MDA traceability yields Keep, Rework or
-  Cut without new criteria.
+- Take one borderline feature (hypothetical if no list was given): pillar ranking plus MDA
+  traceability yields Keep, Rework, Cut or Pending without new criteria.

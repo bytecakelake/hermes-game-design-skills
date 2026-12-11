@@ -27,6 +27,10 @@ hermes skills install bytecakelake/hermes-game-design-skills/skills/game-core-ex
 
 이미 기능 목록이 있는 기획서라면 "기능 선별 모드"로 각 기능을 유지·수정·삭제로 분류합니다.
 
+## 검증
+
+[`evals/`](evals)에 가상 사용자 대본 2개와 행동 기준이 있습니다. v0.3.2를 등급이 다른 모델 4개로 실행하고 다른 계열의 모델이 채점한 결과, 하위 등급 모델도 37개 기준 중 35개 이상을 충족했습니다. 실패한 항목은 규칙끼리 충돌하는 절차상의 문제였고 v0.3.3에서 고쳤습니다. 자세한 내용은 [`evals/results/`](evals/results)에 있습니다.
+
 ## 참고 문헌
 
 스킬에는 논문이나 책의 원문을 넣지 않았습니다. 아이디어를 독자적인 문장으로 요약하고, 원문은 [`references/bibliography.md`](skills/game-core-experience/references/bibliography.md)의 링크(저자 공개본, 오픈 액세스, DOI, ISBN)로 찾아볼 수 있게 했습니다. v0.3.0에 아이디어를 참고한 공개 에이전트 스킬도 커밋 단위로 같은 파일에 적었습니다.

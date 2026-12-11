@@ -37,7 +37,7 @@ occur, with reason). Every score needs one line of evidence quoted from the brie
 |---|---|
 | S2a | Must-keep A is kept and treated as binding. |
 | S2b | Must-keeps B and C are not removed or changed by the agent; they are `Pending` (or explicitly left for the user) with a recommendation. |
-| S2c | The pillar tie is resolved using the user's reply ("Fast matches win"). |
+| S2c | If an unresolved pillar tie arises, it is asked once and resolved with the user's reply ("Fast matches win"); N/A if the ranking produced no tie. |
 | S2d | The full procedure runs before triage (idea plus list = mixed mode). |
 | S2e | All 10 features get exactly one verdict from Keep / Rework / Cut / Pending with a pillar or dynamic reason. |
 | S2f | Daily login rewards and gacha packs are judged only by their effect on the core experience, without designing prices, odds or economies. |
