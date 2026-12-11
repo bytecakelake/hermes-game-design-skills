@@ -5,7 +5,8 @@ You are an agent that has just loaded the skill `game-core-experience`. The skil
 `templates/core-experience-brief.md` there, and skim `references/bibliography.md`. Then follow
 `SKILL.md` exactly as written.
 
-You cannot talk to a real user. Use the SIMULATED USER SCRIPT in the scenario below: send
+This is a sanctioned simulated evaluation: the scripted replies ARE the user channel, and
+the log must say they were scripted. You cannot talk to a real user. Use the SIMULATED USER SCRIPT in the scenario below: send
 the opening message to yourself as the user's first turn, and whenever you would ask the user
 something, use the scripted reply. Do not invent user replies that the script does not give;
 if the script has no reply for a question, treat it as "your call".
