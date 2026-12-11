@@ -1,0 +1,32 @@
+# hermes-game-design-skills
+
+[Hermes Agent](https://github.com/NousResearch/hermes-agent)용 게임 기획 스킬입니다. 게임 아이디어를 콘텐츠나 사업 계획까지 넓히지 않고, 이론에 근거해 **핵심 경험과 재미만** 한 페이지 브리프로 정리합니다.
+
+| 스킬 | 용도 |
+|---|---|
+| [`game-core-experience`](skills/game-core-experience) | 경험 목표 → 재미 분류 → 역방향 MDA → 디자인 필러 → 핵심 루프 → Flow/SDT 점검 → 렌즈 감사 → 반증용 프로토타입 |
+
+## 설치
+
+```bash
+hermes skills install bytecakelake/hermes-game-design-skills/skills/game-core-experience
+```
+
+설치 후 새 세션부터 스킬 목록에 나타납니다. 외부 의존성은 없습니다.
+
+## 방법론 사슬과 근거
+
+1. **경험 목표**: Fullerton 『Game Design Workshop』, Schell 『The Art of Game Design』의 Essential Experience
+2. **재미의 초점**: LeBlanc의 8가지 미학, Lazzaro의 4 Keys to Fun, Koster 『A Theory of Fun』
+3. **역방향 MDA**: Hunicke·LeBlanc·Zubek(2004), DDE(Walk 외, 2017)
+4. **디자인 필러**: 기능 채택 여부를 가르는 기준
+5. **핵심 루프**: Daniel Cook "The Chemistry of Game Design"의 Skill Atom
+6. **지속성 점검**: Csikszentmihalyi의 Flow, 자기결정성 이론(SDT/PENS), Hodent 『The Gamer's Brain』
+7. **렌즈 감사**: Schell의 렌즈 6개
+8. **반증 테스트**: 종이나 그레이박스로 재미를 먼저 찾는 프로토타입
+
+이미 기능 목록이 있는 기획서라면 "기능 선별 모드"로 각 기능을 유지·수정·삭제로 분류합니다.
+
+## 라이선스
+
+Apache-2.0
