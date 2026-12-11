@@ -6,6 +6,14 @@
 - Must-keeps (user's words):
 - Provisional assumptions:
 
+## Summary
+- Experience Goal:
+- Fun focus (primary / excluded):
+- Pillars in rank order:
+- Core loop in one line:
+- Riskiest hypothesis and how it will be tested:
+- Open decisions for the user:
+
 ## 1. Experience Goal
 > The player feels [emotion] while [action] in [situation].
 

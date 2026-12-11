@@ -1,7 +1,7 @@
 ---
 name: game-core-experience
 description: Pin a game concept's core experience and fun on paper.
-version: 0.3.1
+version: 0.3.2
 author: Lee Jonghyun (bytecakelake), Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos, windows]
@@ -38,8 +38,12 @@ Pure reasoning skill; no dependencies. Sources and links: `references/bibliograp
 - **Pacing.** Confirm only material decisions (Experience Goal, fun focus, pillar priority),
   not every step. If the user wants speed or delegates decisions ("you decide"), stop
   confirming: decide, mark the choice `provisional`, and keep going.
-- **Length.** Target about two pages. One line per table cell; put extended reasoning in
-  your chat replies, not the brief. Drop optional rows rather than padding them.
+- **Length.** No length cap: focus comes from the structural constraints (one goal sentence,
+  forced exclusions, ranked pillars, one falsification target), not from page count. Record
+  the reasoning in the brief (forward-check findings, trade-offs, verdict rationales); chat
+  is ephemeral, the brief persists. Cut padding instead: no restating other sections, no
+  advice that would fit any game, no rows filled just to fill them. Open the brief with the
+  Summary block so conclusions stay visible however long the analysis gets.
 - **Provenance labels.** Mark anything the user did not state as `provisional`. Keep the
   user's own words for the concept and every explicit must-keep; never silently drop one.
 - **Claim types.** Keep theory, empirical findings and design judgment distinguishable; MDA,
@@ -98,7 +102,7 @@ Pure reasoning skill; no dependencies. Sources and links: `references/bibliograp
    interaction, mark the feeling `not assessed` instead of passed.
    *Done when:* the test can fail, and a failed claim is distinguishable from a failed test.
 10. **Deliver.** Fill `templates/core-experience-brief.md` (read it with `read_file` from the
-    skill dir), translate it into the session language, and save it to the user's chosen path
+    skill dir), write the Summary block last, translate into the session language, and save it to the user's chosen path
     (ask if none is given). Before handing over, run the coherence check: user intent → goal →
     dynamics → pillars → loop → test. Quote each mismatch and mark it fixed or open.
     *Done when:* every section is filled or `N/A + reason` and the coherence check is recorded.
