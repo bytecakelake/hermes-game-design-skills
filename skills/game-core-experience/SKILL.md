@@ -1,7 +1,7 @@
 ---
 name: game-core-experience
 description: Pin a game concept's core experience and fun on paper.
-version: 0.1.0
+version: 0.2.0
 author: Lee Jonghyun (bytecakelake), Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos, windows]
@@ -31,14 +31,20 @@ Pure reasoning skill; no dependencies.
 
 Work interactively. Each step ends with an explicit artifact; show it, get a quick
 confirm or correction, then continue. If the user wants speed, draft all steps at once
-and mark assumptions with `(가정)`. Talk to the user in their language (Korean by default for BCL).
+and mark assumptions as `(assumption)`.
+
+**Language rule.** Detect the user's preferred language actively: their current messages,
+stated preferences, user profile or memory. Conduct the session AND write the final brief in
+that language, translating the template headings and labels (the template is written in
+English only as a neutral source). Keep framework proper names (MDA, Flow, SDT, skill atom)
+in their original form. If signals conflict, follow the language of the latest user message.
 
 1. **Intake.** Collect: one-line concept, target player, platform/session length, any
    must-keep inspiration. Ask at most 3 questions in one batch; assume the rest.
    *Done when:* concept + target player + session length are stated.
 2. **Experience Goal (Fullerton / Schell "Essential Experience").** Write ONE sentence:
-   "플레이어는 [상황]에서 [행동]하며 [감정]을 느낀다." Emotion must be specific
-   (긴장, 경외, 교활한 만족감), never "재미있다/몰입된다".
+   "The player feels [emotion] while [action] in [situation]." Emotion must be specific
+   (tension, awe, sly satisfaction), never "fun" or "immersed".
    *Done when:* the sentence names a concrete emotion and a concrete player action.
 3. **Fun focus.** Pick 1 primary + max 1 secondary from LeBlanc's 8 aesthetics, and map to
    one of Lazzaro's 4 Keys. Name explicitly which aesthetics are **out of scope**.
@@ -48,7 +54,7 @@ and mark assumptions with `(가정)`. Talk to the user in their language (Korean
    dynamics). Each mechanic must cite which dynamic it serves.
    *Done when:* every mechanic traces to a dynamic and every dynamic to the aesthetic; orphans deleted.
 5. **Design Pillars.** 3-5 pillars, each a short imperative with a testable edge
-   ("모든 교전은 30초 안에 결판난다"), plus one "We will NOT" line each.
+   ("every fight is decided within 30 seconds"), plus one "We will NOT" line each.
    *Done when:* each pillar could reject a concrete feature proposal.
 6. **Core loop as skill atoms (Daniel Cook).** Describe the 30-second loop as
    Action → Simulation → Feedback → Player model update, then the 5-minute and session loops
@@ -63,8 +69,8 @@ and mark assumptions with `(가정)`. Talk to the user in their language (Korean
 9. **Paper-prototype test.** Propose the smallest paper/grey-box test that would falsify the
    Experience Goal, with the observable signal to watch.
 10. **Deliver.** Fill `templates/core-experience-brief.md` (read it with `read_file` from the
-    skill dir). Save to the user's chosen path, or `/workspace/artifacts/game-design/<slug>.md`
-    in BCL's workspace. *Done when:* every template section is filled or marked `N/A + reason`.
+    skill dir). Translate it into the session language, then save it to the user's chosen path
+    (ask if none is given). *Done when:* every template section is filled or marked `N/A + reason`.
 
 ## Feature triage mode
 
@@ -77,7 +83,7 @@ Output a table with one-line reasons.
 - **Mechanics-first drift.** Users describe features; always pull back to the emotion first.
   If step 2 is weak, everything downstream is decoration.
 - **"Everything is fun".** Picking 4+ aesthetics means no focus. Force exclusions.
-- **Vague pillars** ("재미있는 전투") can't reject anything; rewrite with a measurable edge.
+- **Vague pillars** ("fun combat") can't reject anything; rewrite with a measurable edge.
 - **Genre-copy loops.** A loop identical to a reference game needs a stated differentiator
   in dynamics, not just theme.
 - Theory gives hypotheses, not proof; step 9 is mandatory output, not optional advice.

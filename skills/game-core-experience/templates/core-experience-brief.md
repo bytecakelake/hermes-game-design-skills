@@ -1,53 +1,53 @@
-# 핵심 경험 브리프: <게임 가제>
+# Core Experience Brief: <Working Title>
 
-- 작성일:
-- 한 줄 콘셉트:
-- 대상 플레이어 / 플랫폼 / 1회 플레이 시간:
+- Date:
+- One-line concept:
+- Target player / platform / session length:
 
-## 1. 경험 목표 (Experience Goal)
-> 플레이어는 [상황]에서 [행동]하며 [감정]을 느낀다.
+## 1. Experience Goal
+> The player feels [emotion] while [action] in [situation].
 
-## 2. 재미의 초점
-| 구분 | 선택 | 근거 |
+## 2. Fun Focus
+| Item | Choice | Rationale |
 |---|---|---|
-| 주력 (LeBlanc) | | |
-| 보조 (LeBlanc) | | |
+| Primary (LeBlanc) | | |
+| Secondary (LeBlanc) | | |
 | Lazzaro 4 Keys | | |
-| 제외하는 재미 | | |
+| Excluded aesthetics | | |
 
-## 3. 역방향 MDA 추적
-| 미학 (목표 감정) | 동역학 (플레이어 행동 패턴) | 메커닉 (최소 규칙) | 비고 |
+## 3. Reverse MDA Trace
+| Aesthetic (target emotion) | Dynamic (player behaviour pattern) | Mechanic (minimal rule) | Note |
 |---|---|---|---|
 
-## 4. 디자인 필러
-| # | 필러 (측정 가능한 기준) | 하지 않을 것 |
+## 4. Design Pillars
+| # | Pillar (measurable edge) | We will NOT |
 |---|---|---|
 | 1 | | |
 
-## 5. 핵심 루프 (Skill Atom)
-- 30초 루프: 행동 → 시뮬레이션 → 피드백 → 학습
-- 5분 루프:
-- 세션 루프:
-- 플레이어가 숙달하는 패턴:
+## 5. Core Loop (Skill Atoms)
+- 30-second loop: Action → Simulation → Feedback → Model update
+- 5-minute loop:
+- Session loop:
+- Pattern the player masters:
 
-## 6. 지속성 점검
-- Flow (난이도 곡선, 지루함/불안 지점):
-- SDT 자율성:
-- SDT 유능감:
-- SDT 관계성:
-- 리스크와 대응:
+## 6. Sustainability Check
+- Flow (difficulty curve, boredom / anxiety points):
+- SDT autonomy:
+- SDT competence:
+- SDT relatedness:
+- Risks and mitigations:
 
-## 7. 렌즈 감사 결과
-| 렌즈 | 판정 | 조치 |
+## 7. Lens Audit
+| Lens | Verdict | Action |
 |---|---|---|
-| 본질적 경험 | | |
-| 놀라움 | | |
-| 재미 | | |
-| 문제 해결 | | |
-| 의미 있는 선택 | | |
-| 피드백 | | |
+| Essential Experience | | |
+| Surprise | | |
+| Fun | | |
+| Problem Solving | | |
+| Meaningful Choices | | |
+| Feedback | | |
 
-## 8. 반증용 프로토타입 테스트
-- 형태 (종이 / 그레이박스):
-- 검증할 가설:
-- 관찰 신호 (성공 / 실패 기준):
+## 8. Falsification Prototype Test
+- Form (paper / grey-box):
+- Hypothesis under test:
+- Observable signal (pass / fail criteria):
