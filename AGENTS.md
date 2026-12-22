@@ -4,6 +4,8 @@
 
 Game design skill for Hermes Agent under `skills/`. Start with [README.md](README.md).
 
+Project documents are written in Korean.
+
 ## Build and test
 
 There is no build. Behavior is evaluated with the scenarios and assertions in [evals/](evals/README.md).
